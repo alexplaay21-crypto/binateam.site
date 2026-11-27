@@ -14,6 +14,7 @@ Content lives in website/:
   data/status.json      service status (updated by hand)
   data/community.json   community categories
   content/*.md          the website's own Privacy Policy and Terms
+  me/                   a standalone personal page, copied as is to /me/ and linked from nowhere
 Product documents (sBoard's PRIVACY.md and TERMS.md) are read from the repository root.
 
 Every page carries all languages; assets/js/boot.js shows one. Adding a language: add its code to
@@ -888,6 +889,9 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"), ignore=shutil.ignore_patterns("*.md", "boot.js"))
+    # Personal page /me/: a standalone page with its own design. Nothing on the site links to it, it is not in
+    # the sitemap, search or offline cache, and it carries noindex — it opens only by its direct address.
+    shutil.copytree(os.path.join(SRC, "me"), os.path.join(OUT, "me"))
     files = {
         "index.html": home(),
         "products/index.html": products_page(),

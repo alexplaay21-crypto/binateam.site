@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>alexplaay — разработчик</title>
+<meta name="description" content="Telegram-боты, Mini Apps, Android-приложения и игры. Всё сделано в одиночку, на телефоне, в Termux.">
+<!-- Личная страница. Она отдельная от сайта Bina Team: на неё никто не ссылается, её нет в карте сайта и поиске,
+     и поисковики её не индексируют. Открывается только по прямой ссылке. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05060D">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="alexplaay — разработчик">
+<meta property="og:description" content="Боты, Mini Apps, Android и игры. Всё написано на телефоне.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffb86b'/%3E%3Cellipse cx='32' cy='32' rx='29' ry='11' fill='none' stroke='%239d8bff' stroke-width='4' transform='rotate(-24 32 32)'/%3E%3C/svg%3E">
+<link rel="preload" href="/me/fonts/tektur-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Tektur";src:url(/me/fonts/tektur-cyr.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Tektur";src:url(/me/fonts/tektur-lat.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url(/me/fonts/onest-cyr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url(/me/fonts/onest-lat.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JB Mono";src:url(/me/fonts/mono-cyr.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"JB Mono";src:url(/me/fonts/mono-lat.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --void:#05060D;
+  --deep:#0A0C1A;
+  --panel:rgba(18,20,38,.62);
+  --panel-solid:#111327;
+  --line:rgba(170,175,255,.12);
+  --line-2:rgba(170,175,255,.22);
+  --text:#EEF0FF;
+  --text-2:#A9ADCF;
+  --text-3:#6E7299;
+  --violet:#9D8BFF;
+  --cyan:#5EE6FF;
+  --sun:#FFB86B;
+  --rose:#FF7AA8;
+  --mint:#62F2B5;
+  --display:"Tektur",system-ui,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JB Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:22px;
+  --wrap:1160px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--text);font:16px/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg,video{display:block;max-width:100%}
+::selection{background:rgba(157,139,255,.35)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+
+/* ---------- space ---------- */
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.nebula{position:fixed;inset:-20vmax;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(40vmax 30vmax at 78% 12%,rgba(157,139,255,.20),transparent 70%),
+    radial-gradient(34vmax 26vmax at 8% 38%,rgba(94,230,255,.10),transparent 70%),
+    radial-gradient(38vmax 30vmax at 60% 92%,rgba(255,122,168,.09),transparent 70%);
+  filter:blur(10px)}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.page{position:relative;z-index:2;overflow-x:clip}
+html,body{overflow-x:clip}
+.wrap{width:min(var(--wrap),100% - 32px);margin-inline:auto}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;padding:14px 0;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.bar.scrolled{background:rgba(5,6,13,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{display:flex;align-items:center;gap:10px;font:600 15px/1 var(--display);letter-spacing:.02em}
+.mark svg{width:30px;height:30px}
+.bar nav{display:flex;gap:4px}
+.bar nav a{padding:8px 14px;border-radius:999px;color:var(--text-2);font-weight:600;font-size:14px;transition:color .2s,background .2s}
+.bar nav a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.bar .cta-mini{padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;background:var(--text);color:var(--void)}
+@media (max-width:760px){.bar nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(100svh - 64px);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:40px 0 80px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.03);font-size:13px;font-weight:600;color:var(--text-2)}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(98,242,181,.6);animation:pulse 2.4s infinite;margin-left:6px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(98,242,181,.55)}70%{box-shadow:0 0 0 10px rgba(98,242,181,0)}100%{box-shadow:0 0 0 0 rgba(98,242,181,0)}}
+h1{font:800 clamp(40px,7.2vw,92px)/1 var(--display);letter-spacing:-.01em;margin:24px 0 22px}
+h1 .grad{background:linear-gradient(100deg,var(--sun) 0%,var(--rose) 38%,var(--violet) 70%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shift 10s ease-in-out infinite alternate}
+@keyframes shift{to{background-position:100% 0}}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--text-2);max-width:560px;margin:0 0 32px}
+.lead b{color:var(--text);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid var(--line-2);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn svg{width:18px;height:18px}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.35)}
+.btn.primary{background:linear-gradient(135deg,#B7A8FF,#7C66FF);color:#0B0820;border-color:transparent;box-shadow:0 10px 40px -10px rgba(124,102,255,.7)}
+.btn.primary:hover{box-shadow:0 14px 50px -8px rgba(124,102,255,.9)}
+.btn.ghost{background:rgba(255,255,255,.04)}
+
+/* phone with terminal */
+.orbit-stage{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(157,139,255,.25)}
+.ring.r2{inset:12%;border-style:solid;border-color:rgba(94,230,255,.14)}
+.ring.r3{inset:-9%;border-color:rgba(255,184,107,.12)}
+.ring .sat{position:absolute;top:50%;left:50%;width:100%;height:100%;margin:-50% 0 0 -50%;animation:spin 26s linear infinite}
+.ring.r2 .sat{animation-duration:18s;animation-direction:reverse}
+.ring.r3 .sat{animation-duration:40s}
+.ring .sat i{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--violet);box-shadow:0 0 18px 4px rgba(157,139,255,.7)}
+.ring.r2 .sat i{background:var(--cyan);box-shadow:0 0 16px 3px rgba(94,230,255,.7);width:9px;height:9px;top:-4.5px}
+.ring.r3 .sat i{background:var(--sun);box-shadow:0 0 22px 6px rgba(255,184,107,.6)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phone{position:relative;width:min(270px,62%);aspect-ratio:9/18.5;border-radius:38px;padding:10px;
+  background:linear-gradient(160deg,#2A2D4A,#0E1022 40%,#191B33);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 40px 80px -20px rgba(0,0,0,.8),0 0 120px -30px rgba(157,139,255,.6);transform:rotate(-6deg);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-4deg) translateY(-12px)}}
+.screen{height:100%;border-radius:29px;background:#07080F;overflow:hidden;display:flex;flex-direction:column}
+.screen .notch{width:34%;height:20px;margin:8px auto 0;border-radius:12px;background:#000}
+.term-head{display:flex;align-items:center;gap:6px;padding:12px 14px 8px;font:11px var(--mono);color:var(--text-3)}
+.term-head b{width:8px;height:8px;border-radius:50%;background:#FF5F57}.term-head b:nth-child(2){background:#FEBC2E}.term-head b:nth-child(3){background:#28C840}
+.term-head span{margin-left:6px}
+.term{flex:1;padding:4px 14px 14px;font:11.5px/1.65 var(--mono);color:#C8CCF0;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+.term .p{color:var(--mint)}.term .ok{color:var(--cyan)}.term .dim{color:var(--text-3)}.term .hl{color:var(--sun)}
+.term .cur{display:inline-block;width:7px;height:13px;background:var(--text);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.chip-float{position:absolute;padding:9px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line-2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+.chip-float small{display:block;font-weight:600;color:var(--text-3);font-size:11px}
+.chip-float .dot{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px}
+.cf1{top:6%;left:-12%;animation:float2 6s ease-in-out infinite}
+.cf2{bottom:14%;right:-4%;animation:float2 7s ease-in-out -2s infinite}
+.cf3{bottom:4%;left:6%;animation:float2 8s ease-in-out -4s infinite}
+@keyframes float2{50%{transform:translateY(-10px)}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:28px;gap:28px}
+  .orbit-stage{max-width:400px}
+}
+@media (max-width:900px){.cf1{left:-2%}}
+@media (max-width:480px){.chip-float{font-size:12px;padding:7px 10px}.chip-float .dot{width:24px;height:24px}.cf1{left:0;top:2%}.cf2{right:0}.now p{max-width:none}.now h3{max-width:70%}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+.stat{padding:26px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .n{font:700 clamp(30px,3.6vw,44px)/1 var(--display);letter-spacing:-.03em}
+.stat .n em{font-style:normal;color:var(--violet)}
+.stat p{margin:10px 0 0;color:var(--text-2);font-size:14px;line-height:1.45}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* ---------- sections ---------- */
+section{padding:110px 0 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.kicker{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:1px;background:currentColor}
+h2{font:700 clamp(30px,4.4vw,54px)/1.05 var(--display);letter-spacing:-.03em;margin:0;max-width:760px}
+.sec-head p{margin:0;max-width:380px;color:var(--text-2)}
+
+/* ---------- story ---------- */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:28px;overflow:hidden}
+.story .big{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:420px;
+  background:radial-gradient(120% 80% at 100% 0%,rgba(157,139,255,.22),transparent 60%),var(--panel)}
+.story .big h3{font:700 clamp(24px,2.8vw,34px)/1.15 var(--display);letter-spacing:-.02em;margin:0 0 16px}
+.story .big p{color:var(--text-2);margin:0 0 14px;font-size:17px}
+.story .big p b{color:var(--text)}
+.story h3{font:700 19px/1.2 var(--display);margin:0 0 10px}
+.story .card p{color:var(--text-2);margin:0}
+.story .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;background:rgba(255,255,255,.05);border:1px solid var(--line-2)}
+.story .ico svg{width:22px;height:22px}
+.tool-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tool{font:12px/1 var(--mono);padding:8px 11px;border-radius:9px;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--text-2)}
+@media (max-width:860px){.story{grid-template-columns:1fr}.story .big{grid-row:auto;min-height:0}}
+
+/* ---------- projects ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:600 14px/1 var(--body);color:var(--text-2);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:10px 16px;border-radius:999px;cursor:pointer;transition:all .2s}
+.filters button:hover{color:var(--text);border-color:var(--line-2)}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--void);border-color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.proj{grid-column:span 2;display:flex;flex-direction:column;padding:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s;transform-style:preserve-3d}
+.proj.wide{grid-column:span 3}
+.proj:hover{border-color:var(--line-2)}
+.proj[hidden]{display:none}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--deep)}
+.media svg,.media video,.media img{width:100%;height:100%;object-fit:cover}
+.media .tag-live{position:absolute;top:14px;left:14px;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:8px;background:rgba(5,6,13,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line-2);display:flex;align-items:center;gap:7px}
+.tag-live i{width:7px;height:7px;border-radius:50%}
+.s-dev i{background:var(--sun);box-shadow:0 0 10px var(--sun)}
+.s-live i{background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.s-done i{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.body{padding:24px 24px 22px;display:flex;flex-direction:column;flex:1}
+.proj h3{font:700 22px/1.15 var(--display);letter-spacing:-.02em;margin:0 0 6px}
+.proj .what{font-size:13px;font-weight:700;color:var(--violet);margin:0 0 12px;letter-spacing:.01em}
+.proj p.desc{color:var(--text-2);margin:0 0 18px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tags span{font:11.5px/1 var(--mono);padding:6px 9px;border-radius:7px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text-2)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.links a{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:10px 14px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);transition:background .2s,border-color .2s}
+.links a:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.3)}
+.links a.go{background:var(--text);color:var(--void);border-color:var(--text)}
+.links a.go:hover{background:#fff}
+.links svg{width:16px;height:16px}
+@media (max-width:1000px){.proj,.proj.wide{grid-column:span 3}}
+@media (max-width:680px){.grid{grid-template-columns:1fr}.proj,.proj.wide{grid-column:auto}}
+
+/* ---------- now ---------- */
+.now{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.now .card{padding:32px;min-height:300px;display:flex;flex-direction:column}
+.now .planet{position:absolute;right:-90px;top:-90px;width:230px;height:230px;border-radius:50%;opacity:.85;pointer-events:none}
+.now .p-orbit{background:radial-gradient(circle at 35% 35%,#FFD7A6,#FF8A5B 40%,#7A2E55 75%,transparent 76%);box-shadow:0 0 90px -10px rgba(255,138,91,.55)}
+.now .p-orbit::after{content:"";position:absolute;inset:38% -30%;border-radius:50%;border:2px solid rgba(255,215,166,.45);transform:rotate(-18deg)}
+.now .p-moon{background:radial-gradient(circle at 38% 38%,#F3F1FF,#B9B2FF 45%,#4D3FA8 78%,transparent 79%);box-shadow:0 0 90px -10px rgba(157,139,255,.6)}
+.now .p-moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 40%,var(--void) 46%,transparent 47%);opacity:.85}
+.now h3{font:700 clamp(26px,3vw,36px)/1.1 var(--display);letter-spacing:-.02em;margin:18px 0 12px;position:relative;max-width:80%}
+.now p{color:var(--text-2);margin:0 0 22px;position:relative;max-width:min(520px,72%)}
+.badge{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 11px;border-radius:8px;border:1px solid var(--line-2);background:rgba(0,0,0,.35);position:relative}
+.progress{margin-top:auto;position:relative}
+.progress .lbl{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--text-3);margin-bottom:8px}
+.progress .track{height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.progress .fill{height:100%;border-radius:6px;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.in .progress .fill{width:var(--v)}
+@media (max-width:860px){.now{grid-template-columns:1fr}}
+
+/* ---------- stack ---------- */
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:15px}
+.stack span i{width:9px;height:9px;border-radius:3px}
+
+/* ---------- contact ---------- */
+.contact{margin:110px 0 0;padding:clamp(36px,6vw,72px);text-align:center;border-radius:32px;
+  background:radial-gradient(80% 120% at 50% 120%,rgba(157,139,255,.35),transparent 60%),radial-gradient(50% 80% at 0% 0%,rgba(94,230,255,.12),transparent 60%),var(--panel)}
+.contact h2{margin:0 auto 16px}
+.contact p{color:var(--text-2);margin:0 auto 32px;max-width:520px;font-size:18px}
+.contact .actions{justify-content:center}
+footer{padding:48px 0 40px;color:var(--text-3);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  .progress .fill{width:var(--v)}
+}
+</style>
+</head>
+<body class="no-js">
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page">
+
+<header class="bar" id="bar"><div class="wrap">
+  <a class="mark" href="#top" aria-label="В начало">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="mk" cx=".35" cy=".35"><stop offset="0" stop-color="#FFE1B8"/><stop offset=".6" stop-color="#FF9A6B"/><stop offset="1" stop-color="#B8457A"/></radialGradient></defs><circle cx="32" cy="32" r="13" fill="url(#mk)"/><ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="#9D8BFF" stroke-width="3" transform="rotate(-24 32 32)"/><circle cx="56" cy="22" r="3.5" fill="#5EE6FF"/></svg>
+    alexplaay
+  </a>
+  <nav aria-label="Разделы">
+    <a href="#how">Как я работаю</a>
+    <a href="#projects">Проекты</a>
+    <a href="#now">Сейчас</a>
+  </nav>
+  <a class="cta-mini" href="#contact">Связаться</a>
+</div></header>
+
+<main id="top" class="wrap">
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="rv">
+    <span class="eyebrow"><span class="pulse"></span>Открыт для интересных проектов</span>
+    <h1>Пишу код<br><span class="grad">на телефоне.</span></h1>
+    <p class="lead">Telegram-боты с базами данных, Mini Apps, Android-приложения и игры. <b>Всё сделано в одиночку, в Termux на Android, без компьютера.</b></p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">Смотреть проекты
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn ghost" href="https://github.com/alexplaay21-crypto" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    </div>
+  </div>
+
+  <div class="orbit-stage rv" aria-hidden="true">
+    <div class="ring r3"><div class="sat"><i></i></div></div>
+    <div class="ring"><div class="sat"><i></i></div></div>
+    <div class="ring r2"><div class="sat"><i></i></div></div>
+    <div class="phone"><div class="screen">
+      <div class="notch"></div>
+      <div class="term-head"><b></b><b></b><b></b><span>~ termux</span></div>
+      <div class="term" id="term"></div>
+    </div></div>
+    <div class="chip-float cf1"><span class="dot" style="background:rgba(98,242,181,.15)">✓</span><div>192 passed<small>тесты Коломбины</small></div></div>
+    <div class="chip-float cf2"><span class="dot" style="background:rgba(157,139,255,.18)">🌙</span><div>Коломбина онлайн<small>Telegram</small></div></div>
+    <div class="chip-float cf3"><span class="dot" style="background:rgba(255,184,107,.16)">🚀</span><div>Beyond Orbit<small>в разработке</small></div></div>
+  </div>
+</div>
+
+<!-- ================= STATS ================= -->
+<div class="stats rv">
+  <div class="stat"><div class="n">1<em>&nbsp;</em></div><p>телефон. Вся разработка: код, база, тесты, деплой</p></div>
+  <div class="stat"><div class="n" data-count="8">8</div><p>проектов, от Telegram-ботов до Android-приложений</p></div>
+  <div class="stat"><div class="n">3<em>→</em>1</div><p>репозитория в одной платформе юзерботов</p></div>
+  <div class="stat"><div class="n" data-count="192">192</div><p>автотеста в проекте Коломбина</p></div>
+</div>
+
+<!-- ================= HOW ================= -->
+<section id="how">
+  <div class="sec-head rv">
+    <div><p class="kicker">Как я работаю</p><h2>Полноценная разработка в&nbsp;кармане</h2></div>
+    <p>Многие и на нормальном компьютере такое не потянут. У меня рабочее место помещается в ладонь.</p>
+  </div>
+  <div class="story">
+    <div class="card big rv">
+      <div>
+        <h3>Termux вместо ноутбука</h3>
+        <p>Python, PostgreSQL, git и тесты запускаю прямо на Android. Бот поднимается на телефоне, проверяется, потом уезжает на сервер.</p>
+        <p>Проекты не на один вечер: <b>базы данных, миграции, оплата через Telegram Stars, тесты, Docker для сервера.</b></p>
+      </div>
+      <div class="tool-row">
+        <span class="tool">pkg install python</span><span class="tool">pg_ctl start</span><span class="tool">alembic upgrade head</span><span class="tool">pytest</span><span class="tool">git push</span>
+      </div>
+    </div>
+    <div class="card rv">
+      <div class="ico" style="color:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/></svg></div>
+      <h3>Системы, а не скрипты</h3>
+      <p>Бэкенд, бот-магазин и ядро юзербота говорят друг с другом по API. Каждый кусок живёт в своём репозитории.</p>
+    </div>
+    <div class="card rv">
+      <div class="ico" style="color:var(--rose)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+      <h3>От идеи до релиза</h3>
+      <p>Сам придумываю, пишу, тестирую и выпускаю. sBoard уже лежит в релизах, остальные проекты в работе.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="sec-head rv">
+    <div><p class="kicker">Проекты</p><h2>Что я сделал</h2></div>
+    <div class="filters" role="group" aria-label="Фильтр проектов">
+      <button type="button" data-f="all" aria-pressed="true">Все</button>
+      <button type="button" data-f="tg" aria-pressed="false">Telegram</button>
+      <button type="button" data-f="android" aria-pressed="false">Android</button>
+      <button type="button" data-f="ai" aria-pressed="false">AI</button>
+    </div>
+  </div>
+
+  <!--
+    КАК ДОБАВИТЬ ВИДЕО: положи файл в website/me/media/ и замени <svg> внутри .media на
+      <video src="/me/media/columbina.mp4" autoplay muted loop playsinline poster="/me/media/columbina.jpg"></video>
+    MP4 весит в 5–10 раз меньше GIF при том же качестве. 5–10 секунд, ширина 800 px хватит.
+    КАК ДОБАВИТЬ ЖИВУЮ ССЫЛКУ: в блок .links добавь <a class="go" href="https://t.me/имя_бота" target="_blank" rel="noopener">Открыть бота</a>
+  -->
+  <div class="grid">
+
+    <!-- Columbina AI -->
+    <article class="card proj wide rv" data-cat="tg ai">
+      <div class="media">
+        <svg viewBox="0 0 400 250" role="img" aria-label="Иллюстрация: луна и диалог">
+          <defs>
+            <radialGradient id="cm-bg" cx=".75" cy=".2" r="1"><stop offset="0" stop-color="#2A2160"/><stop offset="1" stop-color="#0A0C1A"/></radialGradient>
+            <radialGradient id="cm-moon" cx=".4" cy=".4"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#C9C2FF"/><stop offset="1" stop-color="#7B6CE0"/></radialGradient>
+          </defs>
+          <rect width="400" height="250" fill="url(#cm-bg)"/>
+          <g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="1"/><circle cx="120" cy="60" r="1.3"/><circle cx="200" cy="22" r=".9"/><circle cx="360" cy="200" r="1.2"/><circle cx="250" cy="210" r=".8"/><circle cx="20" cy="190" r="1"/></g>
+          <circle cx="310" cy="70" r="40" fill="url(#cm-moon)"/><circle cx="328" cy="58" r="36" fill="#1C1748"/>
+          <rect x="34" y="70" width="190" height="40" rx="16" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.14)"/>
+          <rect x="50" y="84" width="120" height="6" rx="3" fill="#A9ADCF"/><rect x="50" y="95" width="80" height="5" rx="2.5" fill="#6E7299"/>
+          <rect x="140" y="124" width="200" height="40" rx="16" fill="#8E7BFF"/>
+          <rect x="156" y="138" width="140" height="6" rx="3" fill="#fff" opacity=".9"/><rect x="156" y="149" width="96" height="5" rx="2.5" fill="#fff" opacity=".6"/>
+          <rect x="34" y="178" width="120" height="34" rx="16" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.14)"/>
+          <g fill="#5EE6FF"><rect x="50" y="190" width="3" height="10" rx="1.5"/><rect x="57" y="186" width="3" height="18" rx="1.5"/><rect x="64" y="191" width="3" height="8" rx="1.5"/><rect x="71" y="184" width="3" height="22" rx="1.5"/><rect x="78" y="189" width="3" height="12" rx="1.5"/><rect x="85" y="186" width="3" height="18" rx="1.5"/><rect x="92" y="191" width="3" height="8" rx="1.5"/><rect x="99" y="188" width="3" height="14" rx="1.5"/></g>
+          <text x="112" y="200" fill="#A9ADCF" font-family="monospace" font-size="10">0:07</text>
+        </svg>
+        <span class="tag-live s-dev"><i></i>В разработке</span>
+      </div>
+      <div class="body">
+        <h3>Коломбина</h3>
+        <p class="what">AI-компаньон в Telegram</p>
+        <p class="desc">Собеседница с характером: помнит разговоры, у неё есть настроение и своя внутренняя жизнь. Слушает голосовые и смотрит кружки, сама отвечает голосом, иногда пишет первой.</p>
+        <div class="tags"><span>Python</span><span>aiogram</span><span>PostgreSQL</span><span>LLM</span><span>ffmpeg</span><span>192 теста</span></div>
+        <div class="links">
+          <a href="https://github.com/alexplaay21-crypto/Columbina-AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg>Код</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Moon Userbot Platform -->
+    <article class="card proj wide rv" data-cat="tg">
+      <div class="media">
+        <svg viewBox="0 0 400 250" role="img" aria-label="Схема: бэкенд, бот-магазин и ядро юзербота">
+          <defs><linearGradient id="mn-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C1A2A"/><stop offset="1" stop-color="#0A0C1A"/></linearGradient></defs>
+          <rect width="400" height="250" fill="url(#mn-bg)"/>
+          <g stroke="rgba(94,230,255,.35)" stroke-width="1.5" stroke-dasharray="4 5" fill="none"><path d="M200 78 L95 178"/><path d="M200 78 L305 178"/><path d="M118 192 H282"/></g>
+          <g>
+            <rect x="140" y="40" width="120" height="58" rx="14" fill="#111C30" stroke="#5EE6FF"/>
+            <text x="200" y="65" text-anchor="middle" fill="#EEF0FF" font-family="sans-serif" font-weight="700" font-size="14">Backend</text>
+            <text x="200" y="83" text-anchor="middle" fill="#6E7299" font-family="monospace" font-size="10">FastAPI · PostgreSQL</text>
+          </g>
+          <g>
+            <rect x="34" y="160" width="124" height="58" rx="14" fill="#16142E" stroke="#9D8BFF"/>
+            <text x="96" y="185" text-anchor="middle" fill="#EEF0FF" font-family="sans-serif" font-weight="700" font-size="14">Store Bot</text>
+            <text x="96" y="203" text-anchor="middle" fill="#6E7299" font-family="monospace" font-size="10">aiogram · Stars</text>
+          </g>
+          <g>
+            <rect x="242" y="160" width="124" height="58" rx="14" fill="#2A1A14" stroke="#FFB86B"/>
+            <text x="304" y="185" text-anchor="middle" fill="#EEF0FF" font-family="sans-serif" font-weight="700" font-size="14">Userbot Core</text>
+            <text x="304" y="203" text-anchor="middle" fill="#6E7299" font-family="monospace" font-size="10">Telethon · модули</text>
+          </g>
+          <circle r="4" fill="#5EE6FF"><animateMotion dur="3s" repeatCount="indefinite" path="M200 78 L95 178"/></circle>
+          <circle r="4" fill="#FFB86B"><animateMotion dur="3.6s" repeatCount="indefinite" path="M305 178 L200 78"/></circle>
+        </svg>
+        <span class="tag-live s-dev"><i></i>В разработке</span>
+      </div>
+      <div class="body">
+        <h3>Moon Userbot</h3>
+        <p class="what">Платформа юзерботов из трёх репозиториев</p>
+        <p class="desc">Бэкенд с подписками и лицензиями, бот-магазин модулей с оплатой Telegram Stars и ядро юзербота с менеджером модулей: установка, обновление, откат.</p>
+        <div class="tags"><span>FastAPI</span><span>SQLAlchemy</span><span>Alembic</span><span>aiogram</span><span>Telethon</span></div>
+        <div class="links">
+          <a href="https://github.com/alexplaay21-crypto/moon" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg>Backend</a>
+          <a href="https://github.com/alexplaay21-crypto/tgbot" target="_blank" rel="noopener">Store Bot</a>
+          <a href="https://github.com/alexplaay21-crypto/moon-userbot" target="_blank" rel="noopener">Core</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Bina Play -->
+    <article class="card proj rv" data-cat="tg">
+      <div class="media">
+        <svg viewBox="0 0 400 250" role="img" aria-label="График биржи">
+          <rect width="400" height="250" fill="#0A0F14"/>
+          <g stroke="rgba(255,255,255,.05)"><path d="M0 60H400M0 120H400M0 180H400"/></g>
+          <path d="M0 190 C40 180 60 150 90 160 S140 120 170 130 S220 80 250 95 S310 50 340 60 S380 40 400 35" fill="none" stroke="#62F2B5" stroke-width="2.5"/>
+          <path d="M0 190 C40 180 60 150 90 160 S140 120 170 130 S220 80 250 95 S310 50 340 60 S380 40 400 35 V250 H0Z" fill="rgba(98,242,181,.10)"/>
+          <g><rect x="40" y="150" width="10" height="30" rx="2" fill="#62F2B5"/><rect x="70" y="140" width="10" height="26" rx="2" fill="#FF7AA8"/><rect x="100" y="132" width="10" height="34" rx="2" fill="#62F2B5"/><rect x="130" y="118" width="10" height="22" rx="2" fill="#62F2B5"/><rect x="160" y="124" width="10" height="18" rx="2" fill="#FF7AA8"/><rect x="190" y="98" width="10" height="34" rx="2" fill="#62F2B5"/><rect x="220" y="88" width="10" height="20" rx="2" fill="#62F2B5"/><rect x="250" y="84" width="10" height="24" rx="2" fill="#FF7AA8"/><rect x="280" y="64" width="10" height="30" rx="2" fill="#62F2B5"/><rect x="310" y="52" width="10" height="22" rx="2" fill="#62F2B5"/></g>
+          <rect x="24" y="22" width="120" height="30" rx="10" fill="rgba(255,255,255,.06)"/>
+          <text x="38" y="42" fill="#EEF0FF" font-family="monospace" font-size="13" font-weight="700">$BINA</text>
+          <text x="92" y="42" fill="#62F2B5" font-family="monospace" font-size="12">+24%</text>
+        </svg>
+        <span class="tag-live s-dev"><i></i>В разработке</span>
+      </div>
+      <div class="body">
+        <h3>Bina Play</h3>
+        <p class="what">Telegram Mini App</p>
+        <p class="desc">Виртуальная биржа пользовательских токенов: графики, стакан, IPO, прогнозы и кошелёк. Все валюты игровые.</p>
+        <div class="tags"><span>JavaScript</span><span>Mini App</span><span>tgcloud</span></div>
+        <div class="links">
+          <a href="https://github.com/alexplaay21-crypto/binateam" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg>Код</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- sBoard -->
+    <article class="card proj rv" data-cat="android">
+      <div class="media">
+        <svg viewBox="0 0 400 250" role="img" aria-label="Клавиатура с замком">
+          <defs><linearGradient id="sb-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16132E"/><stop offset="1" stop-color="#0A0C1A"/></linearGradient></defs>
+          <rect width="400" height="250" fill="url(#sb-bg)"/>
+          <g fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.1)">
+            <rect x="40" y="120" width="30" height="30" rx="7"/><rect x="76" y="120" width="30" height="30" rx="7"/><rect x="112" y="120" width="30" height="30" rx="7"/><rect x="148" y="120" width="30" height="30" rx="7"/><rect x="184" y="120" width="30" height="30" rx="7"/><rect x="220" y="120" width="30" height="30" rx="7"/><rect x="256" y="120" width="30" height="30" rx="7"/><rect x="292" y="120" width="30" height="30" rx="7"/><rect x="328" y="120" width="30" height="30" rx="7"/>
+            <rect x="58" y="156" width="30" height="30" rx="7"/><rect x="94" y="156" width="30" height="30" rx="7"/><rect x="130" y="156" width="30" height="30" rx="7"/><rect x="166" y="156" width="30" height="30" rx="7"/><rect x="238" y="156" width="30" height="30" rx="7"/><rect x="274" y="156" width="30" height="30" rx="7"/><rect x="310" y="156" width="30" height="30" rx="7"/>
+            <rect x="94" y="192" width="210" height="30" rx="7"/>
+          </g>
+          <rect x="202" y="156" width="30" height="30" rx="7" fill="#9D8BFF"/>
+          <g transform="translate(176 30)"><rect x="6" y="28" width="36" height="30" rx="8" fill="#9D8BFF"/><path d="M14 28v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#C9BEFF" stroke-width="5"/><circle cx="24" cy="43" r="4" fill="#0A0C1A"/></g>
+          <text x="40" y="104" fill="#6E7299" font-family="monospace" font-size="11">••••••••••  sPass</text>
+        </svg>
+        <span class="tag-live s-live"><i></i>Выпущено</span>
+      </div>
+      <div class="body">
+        <h3>sBoard</h3>
+        <p class="what">Android-приложение</p>
+        <p class="desc">Клавиатура и менеджер паролей sPass в одном приложении.</p>
+        <div class="tags"><span>Android</span><span>Kotlin</span><span>шифрование</span></div>
+        <div class="links">
+          <a class="go" href="https://binateam.site/sboard/" target="_blank" rel="noopener">Страница приложения</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Car Auction -->
+    <article class="card proj rv" data-cat="tg">
+      <div class="media">
+        <svg viewBox="0 0 400 250" role="img" aria-label="Аукцион контейнеров">
+          <rect width="400" height="250" fill="#140E0C"/>
+          <g transform="translate(60 70)">
+            <rect width="170" height="100" rx="8" fill="#B8572E"/>
+            <g stroke="#8E3E1E" stroke-width="5"><path d="M20 10V90M42 10V90M64 10V90M86 10V90M108 10V90M130 10V90M152 10V90"/></g>
+            <rect width="170" height="100" rx="8" fill="none" stroke="#FFB86B" stroke-width="2"/>
+            <text x="85" y="60" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="34" fill="#FFE1B8">?</text>
+          </g>
+          <g transform="translate(250 78)">
+            <rect width="110" height="84" rx="14" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/>
+            <text x="16" y="30" fill="#A9ADCF" font-family="monospace" font-size="11">ставка</text>
+            <text x="16" y="58" fill="#FFB86B" font-family="monospace" font-weight="700" font-size="20">12 400</text>
+            <rect x="16" y="66" width="78" height="4" rx="2" fill="rgba(255,184,107,.25)"/><rect x="16" y="66" width="50" height="4" rx="2" fill="#FFB86B"/>
+          </g>
+        </svg>
+        <span class="tag-live s-done"><i></i>Готов</span>
+      </div>
+      <div class="body">
+        <h3>Car Auction</h3>
+        <p class="what">Игра в Telegram</p>
+        <p class="desc">Аукцион контейнеров с машинами внутри: гараж, VIP, Battle Pass, магазин, рефералы и админ-панель.</p>
+        <div class="tags"><span>aiogram 3</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span></div>
+        <div class="links">
+          <a href="https://github.com/alexplaay21-crypto/auction-car" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg>Код</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Sunflower -->
+    <article class="card proj wide rv" data-cat="android">
+      <div class="media">
+        <svg viewBox="0 0 400 250" role="img" aria-label="Подсолнух и щит">
+          <defs><radialGradient id="sf-bg" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#2A2410"/><stop offset="1" stop-color="#0A0C1A"/></radialGradient></defs>
+          <rect width="400" height="250" fill="url(#sf-bg)"/>
+          <g transform="translate(200 125)">
+            <g fill="#FFC94D" opacity=".9">
+              <ellipse rx="12" ry="40" transform="rotate(0)  translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(30) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(60) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(90) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(120) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(150) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(180) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(210) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(240) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(270) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(300) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(330) translate(0 -46)"/>
+            </g>
+            <circle r="40" fill="#3A2410"/>
+            <path d="M0 -22l18 7v12c0 11-8 19-18 22-10-3-18-11-18-22v-12z" fill="none" stroke="#FFC94D" stroke-width="3"/>
+            <path d="M-7 1l5 5 10-10" fill="none" stroke="#62F2B5" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <text x="24" y="226" fill="#6E7299" font-family="monospace" font-size="11">VLESS · VMess · Trojan · Shadowsocks</text>
+        </svg>
+        <span class="tag-live s-dev"><i></i>В разработке</span>
+      </div>
+      <div class="body">
+        <h3>Sunflower</h3>
+        <p class="what">Android-клиент VPN и прокси</p>
+        <p class="desc">Подписки и конфигурации VLESS, VMess, Trojan и Shadowsocks поверх Xray-core. Есть виджет на рабочий стол и автозапуск с последним сервером.</p>
+        <div class="tags"><span>Kotlin</span><span>Xray-core</span><span>Glance</span><span>Gradle</span></div>
+        <div class="links">
+          <a href="https://github.com/alexplaay21-crypto/Sunflower" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg>Код</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- PostModeBot -->
+    <article class="card proj wide rv" data-cat="tg">
+      <div class="media">
+        <svg viewBox="0 0 400 250" role="img" aria-label="Пост с кнопками">
+          <rect width="400" height="250" fill="#0B1220"/>
+          <g transform="translate(90 26)">
+            <rect width="220" height="198" rx="16" fill="#152036" stroke="rgba(255,255,255,.08)"/>
+            <rect x="12" y="12" width="196" height="84" rx="10" fill="#2B3B66"/>
+            <circle cx="60" cy="54" r="18" fill="#5EE6FF" opacity=".6"/><path d="M12 96 L80 50 L130 80 L160 62 L208 96Z" fill="#9D8BFF" opacity=".7"/>
+            <rect x="14" y="108" width="150" height="7" rx="3.5" fill="#EEF0FF"/><rect x="14" y="122" width="180" height="6" rx="3" fill="#6E7299"/><rect x="14" y="134" width="120" height="6" rx="3" fill="#6E7299"/>
+            <rect x="12" y="152" width="196" height="16" rx="6" fill="rgba(94,230,255,.14)"/><text x="110" y="164" text-anchor="middle" fill="#5EE6FF" font-family="sans-serif" font-size="9" font-weight="700">🔵 Подробнее</text>
+            <rect x="12" y="174" width="196" height="16" rx="6" fill="rgba(98,242,181,.14)"/><text x="110" y="186" text-anchor="middle" fill="#62F2B5" font-family="sans-serif" font-size="9" font-weight="700">🟢 Купить</text>
+          </g>
+        </svg>
+        <span class="tag-live s-done"><i></i>Готов</span>
+      </div>
+      <div class="body">
+        <h3>PostModeBot</h3>
+        <p class="what">Конструктор постов для каналов</p>
+        <p class="desc">Пошагово собирает пост: текст с HTML-разметкой, фото или GIF, кнопки-ссылки, предпросмотр и публикация в канал или группу. Готовые посты можно сохранить и отредактировать.</p>
+        <div class="tags"><span>Python</span><span>Telegram Bot API</span><span>мультиязычность</span></div>
+        <div class="links">
+          <a href="https://github.com/alexplaay21-crypto/Postmodebot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg>Код</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= NOW ================= -->
+<section id="now">
+  <div class="sec-head rv">
+    <div><p class="kicker">Сейчас</p><h2>Над чем работаю прямо сейчас</h2></div>
+    <p>Два проекта, в которые уходит больше всего времени.</p>
+  </div>
+  <div class="now">
+    <div class="card rv">
+      <div class="planet p-orbit" aria-hidden="true"></div>
+      <span class="badge" style="color:var(--sun)">🚀 Игра</span>
+      <h3>Beyond Orbit</h3>
+      <!-- ТЕКСТ: пара предложений о самой игре — жанр, в чём фишка. -->
+      <p>Моя космическая игра для Android. Скоро здесь появятся скриншоты и первое геймплейное видео.</p>
+      <div class="progress" style="--v:35%"><div class="lbl"><span>прогресс</span><span>ранняя стадия</span></div><div class="track"><div class="fill" style="background:linear-gradient(90deg,var(--sun),var(--rose))"></div></div></div>
+    </div>
+    <div class="card rv">
+      <div class="planet p-moon" aria-hidden="true"></div>
+      <span class="badge" style="color:var(--violet)">🌙 AI</span>
+      <h3>Коломбина</h3>
+      <p>Делаю её живее: естественная речь без шаблонов, память, которая не путается, своё настроение и инициатива. Работает с голосом, кружками и стикерами.</p>
+      <div class="progress" style="--v:75%"><div class="lbl"><span>прогресс</span><span>активная доработка</span></div><div class="track"><div class="fill" style="background:linear-gradient(90deg,var(--violet),var(--cyan))"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section id="stack">
+  <div class="sec-head rv">
+    <div><p class="kicker">Инструменты</p><h2>Чем пользуюсь</h2></div>
+  </div>
+  <div class="stack rv">
+    <span><i style="background:#FFD43B"></i>Python</span>
+    <span><i style="background:#5EE6FF"></i>aiogram</span>
+    <span><i style="background:#9D8BFF"></i>Telethon</span>
+    <span><i style="background:#62F2B5"></i>FastAPI</span>
+    <span><i style="background:#7EB4FF"></i>PostgreSQL</span>
+    <span><i style="background:#FF7AA8"></i>Redis</span>
+    <span><i style="background:#A9ADCF"></i>SQLAlchemy · Alembic</span>
+    <span><i style="background:#5EA8FF"></i>Docker</span>
+    <span><i style="background:#C9A0FF"></i>Kotlin · Android</span>
+    <span><i style="background:#FFB86B"></i>JavaScript</span>
+    <span><i style="background:#62F2B5"></i>Telegram Mini Apps</span>
+    <span><i style="background:#EEF0FF"></i>Termux · git</span>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<div class="contact rv" id="contact">
+  <p class="kicker" style="justify-content:center">Связь</p>
+  <h2>Есть идея? Давай обсудим</h2>
+  <p>Боты, Mini Apps, Android-приложения. Пиши, отвечаю быстро.</p>
+  <div class="actions">
+    <!-- ССЫЛКА: Telegram — <a class="btn primary" href="https://t.me/ТВОЙ_НИК" target="_blank" rel="noopener">Написать в Telegram</a> -->
+    <a class="btn primary" href="https://github.com/alexplaay21-crypto" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+  </div>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 alexplaay</span>
+  <span>Сделано на телефоне 📱</span>
+</div></footer>
+
+</div>
+
+<script>
+(function () {
+  document.body.classList.remove("no-js");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* starfield */
+  var c = document.getElementById("stars"), ctx = c.getContext("2d"), stars = [], W, H, dpr, scrollY = 0;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr;
+    var n = Math.round(innerWidth * innerHeight / 2600);
+    stars = [];
+    for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, z: Math.random(), t: Math.random() * 6.28 });
+  }
+  function draw(time) {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i], r = (s.z * 1.3 + .3) * dpr;
+      var y = ((s.y - scrollY * dpr * s.z * .25) % H + H) % H;
+      var a = .35 + s.z * .55 + (reduce ? 0 : Math.sin(time / 900 + s.t) * .2);
+      ctx.globalAlpha = Math.max(0, Math.min(1, a));
+      ctx.fillStyle = s.z > .92 ? "#C9BEFF" : s.z > .85 ? "#9BEFFF" : "#FFFFFF";
+      ctx.beginPath(); ctx.arc(s.x, y, r, 0, 6.283); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size(); addEventListener("resize", size);
+  requestAnimationFrame(draw);
+
+  /* header + parallax scroll */
+  var bar = document.getElementById("bar");
+  addEventListener("scroll", function () {
+    scrollY = window.scrollY;
+    bar.classList.toggle("scrolled", scrollY > 10);
+    if (reduce) requestAnimationFrame(draw);
+  }, { passive: true });
+
+  /* reveal on scroll */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".rv").forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 80 + "ms"; io.observe(el); });
+
+  /* project filters */
+  var btns = document.querySelectorAll(".filters button");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      var f = b.dataset.f;
+      document.querySelectorAll(".proj").forEach(function (p) {
+        p.hidden = !(f === "all" || p.dataset.cat.split(" ").indexOf(f) > -1);
+      });
+    });
+  });
+
+  /* card tilt (desktop only) */
+  if (!reduce && matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".proj").forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = "perspective(900px) rotateY(" + x * 5 + "deg) rotateX(" + -y * 5 + "deg) translateY(-4px)";
+      });
+      card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    });
+  }
+
+  /* terminal */
+  var term = document.getElementById("term");
+  var script = [
+    ["$ ", "pkg install python postgresql git", ""],
+    ["", "", "<span class='dim'>Все пакеты установлены.</span>"],
+    ["$ ", "pg_ctl start", ""],
+    ["", "", "<span class='ok'>server started</span>"],
+    ["$ ", "python -m pytest -q", ""],
+    ["", "", "<span class='ok'>192 passed</span> <span class='dim'>in 41.2s</span>"],
+    ["$ ", "python -m columbina.main", ""],
+    ["", "", "<span class='hl'>🌙 Коломбина онлайн</span>"],
+    ["$ ", "git push", ""],
+    ["", "", "<span class='ok'>✓ main → origin</span>"]
+  ];
+  if (reduce) {
+    term.innerHTML = script.map(function (l) { return l[0] ? "<span class='p'>" + l[0] + "</span>" + l[1] : l[2]; }).join("\n");
+    return;
+  }
+  var li = 0, out = "";
+  function cursor() { return "<span class='cur'></span>"; }
+  function nextLine() {
+    if (li >= script.length) { setTimeout(function () { li = 0; out = ""; nextLine(); }, 3500); return; }
+    var l = script[li++];
+    if (!l[0]) { out += l[2] + "\n"; term.innerHTML = out + cursor(); setTimeout(nextLine, 380); return; }
+    var k = 0, prefix = out + "<span class='p'>" + l[0] + "</span>";
+    (function type() {
+      term.innerHTML = prefix + l[1].slice(0, k) + cursor();
+      if (k++ < l[1].length) setTimeout(type, 34 + Math.random() * 40);
+      else { out = prefix + l[1] + "\n"; setTimeout(nextLine, 420); }
+    })();
+  }
+  setTimeout(nextLine, 700);
+})();
+</script>
+</body>
+</html>
