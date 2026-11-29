@@ -14,16 +14,16 @@
 <meta property="og:title" content="Alex Moon — разработчик">
 <meta property="og:description" content="Telegram-боты и Android-приложения. От идеи до релиза.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffb86b'/%3E%3Cellipse cx='32' cy='32' rx='29' ry='11' fill='none' stroke='%239d8bff' stroke-width='4' transform='rotate(-24 32 32)'/%3E%3C/svg%3E">
-<link rel="preload" href="/me/fonts/pixel-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/me/fonts/monocraft.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Press Start 2P";src:url(/me/fonts/pixel-cyr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Press Start 2P";src:url(/me/fonts/pixel-lat.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Monocraft";src:url(/me/fonts/monocraft.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Onest";src:url(/me/fonts/onest-cyr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Onest";src:url(/me/fonts/onest-lat.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"JB Mono";src:url(/me/fonts/mono-cyr.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"JB Mono";src:url(/me/fonts/mono-lat.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
+  font-variant-ligatures:none;
   --void:#05060D;
   --deep:#0A0C1A;
   --panel:rgba(18,20,38,.62);
@@ -38,7 +38,7 @@
   --sun:#FFB86B;
   --rose:#FF7AA8;
   --mint:#62F2B5;
-  --display:"Press Start 2P",ui-monospace,monospace;
+  --display:"Monocraft",ui-monospace,monospace;
   --body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"JB Mono",ui-monospace,Menlo,Consolas,monospace;
   --r:22px;
@@ -71,7 +71,7 @@ html,body{overflow-x:clip}
 .bar{position:sticky;top:0;z-index:20;padding:14px 0;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .bar.scrolled{background:rgba(5,6,13,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom-color:var(--line)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.mark{display:flex;align-items:center;gap:10px;font:400 11px/1 var(--display);letter-spacing:0}
+.mark{display:flex;align-items:center;gap:10px;font:400 17px/1 var(--display);letter-spacing:0}
 .mark svg{width:30px;height:30px}
 .bar nav{display:flex;gap:4px}
 .bar nav a{padding:8px 14px;border-radius:999px;color:var(--text-2);font-weight:600;font-size:14px;transition:color .2s,background .2s}
@@ -84,11 +84,11 @@ html,body{overflow-x:clip}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.03);font-size:13px;font-weight:600;color:var(--text-2)}
 .eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(98,242,181,.6);animation:pulse 2.4s infinite;margin-left:6px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(98,242,181,.55)}70%{box-shadow:0 0 0 10px rgba(98,242,181,0)}100%{box-shadow:0 0 0 0 rgba(98,242,181,0)}}
-.hello{margin:26px 0 0;font:400 clamp(12px,1.2vw,15px)/1.6 var(--display);color:var(--text-2)}
+.hello{margin:26px 0 0;font:400 clamp(17px,1.7vw,21px)/1.4 var(--display);color:var(--text-2)}
 .hello b{color:var(--text);font-weight:700}
 .hello .moon{background:linear-gradient(100deg,#C9BEFF,#5EE6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hello+h1{margin-top:20px}
-h1{font:400 clamp(24px,3.3vw,44px)/1.3 var(--display);letter-spacing:0;margin:24px 0 26px}
+h1{font:400 clamp(36px,5vw,66px)/1.12 var(--display);letter-spacing:0;margin:24px 0 26px}
 h1 .grad{background:linear-gradient(100deg,var(--sun) 0%,var(--rose) 38%,var(--violet) 70%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shift 10s ease-in-out infinite alternate}
 @keyframes shift{to{background-position:100% 0}}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--text-2);max-width:560px;margin:0 0 32px}
@@ -132,7 +132,7 @@ h1 .grad{background:linear-gradient(100deg,var(--sun) 0%,var(--rose) 38%,var(--v
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
 .stat{padding:26px 24px;border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
-.stat .n{font:400 clamp(26px,3vw,36px)/1 var(--display);letter-spacing:0}
+.stat .n{font:400 clamp(38px,4.4vw,54px)/1 var(--display);letter-spacing:0}
 .stat .n em{font-style:normal;color:var(--violet)}
 .stat p{margin:10px 0 0;color:var(--text-2);font-size:14px;line-height:1.45}
 @media (max-width:760px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}}
@@ -143,7 +143,7 @@ section[id],#top{scroll-margin-top:80px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
 .kicker{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 16px;display:flex;align-items:center;gap:10px}
 .kicker::before{content:"";width:22px;height:1px;background:currentColor}
-h2{font:400 clamp(19px,2.6vw,34px)/1.35 var(--display);letter-spacing:0;margin:0;max-width:760px}
+h2{font:400 clamp(28px,3.8vw,50px)/1.15 var(--display);letter-spacing:0;margin:0;max-width:760px}
 .sec-head p{margin:0;max-width:380px;color:var(--text-2)}
 
 /* ---------- story ---------- */
@@ -151,10 +151,10 @@ h2{font:400 clamp(19px,2.6vw,34px)/1.35 var(--display);letter-spacing:0;margin:0
 .card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:28px;overflow:hidden}
 .story .big{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:420px;
   background:radial-gradient(120% 80% at 100% 0%,rgba(157,139,255,.22),transparent 60%),var(--panel)}
-.story .big h3{font:400 clamp(16px,1.7vw,21px)/1.4 var(--display);letter-spacing:0;margin:0 0 18px}
+.story .big h3{font:400 clamp(23px,2.4vw,31px)/1.2 var(--display);letter-spacing:0;margin:0 0 18px}
 .story .big p{color:var(--text-2);margin:0 0 14px;font-size:17px}
 .story .big p b{color:var(--text)}
-.story h3{font:400 13px/1.5 var(--display);margin:0 0 12px}
+.story h3{font:400 20px/1.25 var(--display);margin:0 0 12px}
 .story .card p{color:var(--text-2);margin:0}
 .story .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;background:rgba(255,255,255,.05);border:1px solid var(--line-2)}
 .story .ico svg{width:22px;height:22px}
@@ -180,7 +180,7 @@ h2{font:400 clamp(19px,2.6vw,34px)/1.35 var(--display);letter-spacing:0;margin:0
 .s-live i{background:var(--mint);box-shadow:0 0 10px var(--mint)}
 .s-done i{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
 .body{padding:24px 24px 22px;display:flex;flex-direction:column;flex:1}
-.proj h3{font:400 17px/1.3 var(--display);letter-spacing:0;margin:0 0 10px}
+.proj h3{font:400 25px/1.15 var(--display);letter-spacing:0;margin:0 0 10px}
 .proj .what{font-size:13px;font-weight:700;color:var(--violet);margin:0 0 12px;letter-spacing:.01em}
 .proj p.desc{color:var(--text-2);margin:0 0 18px;font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
