@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alex Moon — разработчик</title>
-<meta name="description" content="Telegram-боты, Mini Apps, Android-приложения и игры. Всё сделано в одиночку, на телефоне, в Termux.">
+<meta name="description" content="Telegram-боты и Android-приложения. Всё сделано в одиночку, на телефоне, в Termux.">
 <!-- Личная страница. Она отдельная от сайта Bina Team: на неё никто не ссылается, её нет в карте сайта и поиске,
      и поисковики её не индексируют. Открывается только по прямой ссылке. -->
 <meta name="robots" content="noindex, nofollow">
@@ -141,13 +141,13 @@ h1 .grad{background:linear-gradient(100deg,var(--sun) 0%,var(--rose) 38%,var(--v
 @media (max-width:480px){.chip-float{font-size:12px;padding:7px 10px}.chip-float .dot{width:24px;height:24px}.cf1{left:0;top:2%}.cf2{right:0}.now p{max-width:none}.now h3{max-width:70%}}
 
 /* ---------- stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
 .stat{padding:26px 24px;border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
 .stat .n{font:700 clamp(30px,3.6vw,44px)/1 var(--display);letter-spacing:-.03em}
 .stat .n em{font-style:normal;color:var(--violet)}
 .stat p{margin:10px 0 0;color:var(--text-2);font-size:14px;line-height:1.45}
-@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:760px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}}
 
 /* ---------- sections ---------- */
 section{padding:110px 0 0}
@@ -283,7 +283,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <nav aria-label="Menu">
     <a href="#how" data-k="nav_how">Как я работаю</a>
     <a href="#projects" data-k="nav_projects">Проекты</a>
-    <a href="#now" data-k="nav_now">Сейчас</a>
     <a href="#contact" data-k="nav_contact">Контакты</a>
   </nav>
   <div class="lang" role="group" aria-label="Language">
@@ -299,7 +298,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <span class="eyebrow"><span class="pulse"></span><span data-k="eyebrow">Открыт для интересных проектов</span></span>
     <p class="hello"><span data-k="hello">Привет, я</span> <b>Alex <span class="moon">Moon</span></b></p>
     <h1 data-k="h1">Пишу код<br><span class="grad">на телефоне.</span></h1>
-    <p class="lead" data-k="lead">Telegram-боты с базами данных, Mini Apps, Android-приложения и игры. <b>Всё сделано в одиночку, в Termux на Android, без компьютера.</b></p>
+    <p class="lead" data-k="lead">Telegram-боты с базами данных и Android-приложения. <b>Всё сделано в одиночку, в Termux на Android, без компьютера.</b></p>
     <div class="actions">
       <a class="btn primary" href="#projects"><span data-k="see_projects">Смотреть проекты</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -316,18 +315,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="term-head"><b></b><b></b><b></b><span>~ termux</span></div>
       <div class="term" id="term"></div>
     </div></div>
-    <div class="chip-float cf1"><span class="dot" style="background:rgba(98,242,181,.15)">✓</span><div>192 passed<small data-k="chip1">тесты Коломбины</small></div></div>
-    <div class="chip-float cf2"><span class="dot" style="background:rgba(157,139,255,.18)">🌙</span><div><span data-k="chip2">Коломбина онлайн</span><small>Telegram</small></div></div>
-    <div class="chip-float cf3"><span class="dot" style="background:rgba(255,184,107,.16)">🚀</span><div>Beyond Orbit<small data-k="chip3">в разработке</small></div></div>
+    <div class="chip-float cf1"><span class="dot" style="background:rgba(98,242,181,.15)">✓</span><div>sBoard<small data-k="chip1">вышел</small></div></div>
+    <div class="chip-float cf2"><span class="dot" style="background:rgba(255,184,107,.16)">🚗</span><div>Car Auction<small data-k="chip2">игра в Telegram</small></div></div>
+    <div class="chip-float cf3"><span class="dot" style="background:rgba(157,139,255,.18)">📱</span><div>Termux<small data-k="chip3">рабочее место</small></div></div>
   </div>
 </div>
 
 <!-- ================= STATS ================= -->
 <div class="stats rv">
   <div class="stat"><div class="n">1</div><p data-k="st1">телефон. Вся разработка: код, база, тесты, деплой</p></div>
-  <div class="stat"><div class="n">7</div><p data-k="st2">проектов, от Telegram-ботов до Android-приложений</p></div>
-  <div class="stat"><div class="n">3<em>→</em>1</div><p data-k="st3">репозитория в одной платформе юзерботов</p></div>
-  <div class="stat"><div class="n">192</div><p data-k="st4">автотеста в проекте Коломбина</p></div>
+  <div class="stat"><div class="n">2</div><p data-k="st2">готовых проекта: игра в Telegram и приложение для Android</p></div>
+  <div class="stat"><div class="n">0</div><p data-k="st3">компьютеров. Всё сделано в Termux на Android</p></div>
 </div>
 
 <!-- ================= HOW ================= -->
@@ -341,7 +339,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div>
         <h3 data-k="how1_h">Termux вместо ноутбука</h3>
         <p data-k="how1_p1">Python, PostgreSQL, git и тесты запускаю прямо на Android. Бот поднимается на телефоне, проверяется, потом уезжает на сервер.</p>
-        <p data-k="how1_p2">Проекты не на один вечер: <b>базы данных, миграции, оплата через Telegram Stars, тесты, Docker для сервера.</b></p>
+        <p data-k="how1_p2">Проекты не на один вечер: <b>базы данных, миграции, Redis, админ-панели, Docker для сервера.</b></p>
       </div>
       <div class="tool-row">
         <span class="tool">pkg install python</span><span class="tool">pg_ctl start</span><span class="tool">alembic upgrade head</span><span class="tool">pytest</span><span class="tool">git push</span>
@@ -350,12 +348,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="card rv">
       <div class="ico" style="color:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/></svg></div>
       <h3 data-k="how2_h">Системы, а не скрипты</h3>
-      <p data-k="how2_p">Бэкенд, бот-магазин и ядро юзербота говорят друг с другом по API. Каждый кусок живёт в своём репозитории.</p>
+      <p data-k="how2_p">В Car Auction бот, PostgreSQL, Redis, миграции и админ-панель работают вместе как одна система.</p>
     </div>
     <div class="card rv">
       <div class="ico" style="color:var(--rose)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
       <h3 data-k="how3_h">От идеи до релиза</h3>
-      <p data-k="how3_p">Сам придумываю, пишу, тестирую и выпускаю. sBoard уже вышел, остальные проекты в работе.</p>
+      <p data-k="how3_p">Сам придумываю, пишу, тестирую и выпускаю. sBoard уже вышел и доступен для установки.</p>
     </div>
   </div>
 </section>
@@ -364,118 +362,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section id="projects">
   <div class="sec-head rv">
     <div><p class="kicker" data-k="nav_projects">Проекты</p><h2 data-k="proj_h">Что я сделал</h2></div>
-    <div class="filters" role="group" aria-label="Filter">
-      <button type="button" data-f="all" aria-pressed="true" data-k="f_all">Все</button>
-      <button type="button" data-f="tg" aria-pressed="false">Telegram</button>
-      <button type="button" data-f="android" aria-pressed="false">Android</button>
-      <button type="button" data-f="ai" aria-pressed="false">AI</button>
-    </div>
   </div>
 
   <!--
     КАК ДОБАВИТЬ ВИДЕО: положи файл в website/me/media/ и замени <svg> внутри .media на
-      <video src="/me/media/columbina.mp4" autoplay muted loop playsinline poster="/me/media/columbina.jpg"></video>
+      <video src="/me/media/sboard.mp4" autoplay muted loop playsinline poster="/me/media/sboard.jpg"></video>
     MP4 весит в 5–10 раз меньше GIF при том же качестве. 5–10 секунд, ширина 800 px хватит.
     КАК ДОБАВИТЬ ЖИВУЮ ССЫЛКУ: в блок .links добавь <a class="go" href="https://t.me/имя_бота" target="_blank" rel="noopener">Открыть бота</a>
   -->
   <div class="grid">
 
-    <article class="card proj wide rv" data-cat="tg ai">
-      <div class="media">
-        <svg viewBox="0 0 400 250" role="img" aria-label="Иллюстрация: луна и диалог">
-          <defs>
-            <radialGradient id="cm-bg" cx=".75" cy=".2" r="1"><stop offset="0" stop-color="#2A2160"/><stop offset="1" stop-color="#0A0C1A"/></radialGradient>
-            <radialGradient id="cm-moon" cx=".4" cy=".4"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#C9C2FF"/><stop offset="1" stop-color="#7B6CE0"/></radialGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#cm-bg)"/>
-          <g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="1"/><circle cx="120" cy="60" r="1.3"/><circle cx="200" cy="22" r=".9"/><circle cx="360" cy="200" r="1.2"/><circle cx="250" cy="210" r=".8"/><circle cx="20" cy="190" r="1"/></g>
-          <circle cx="310" cy="70" r="40" fill="url(#cm-moon)"/><circle cx="328" cy="58" r="36" fill="#1C1748"/>
-          <rect x="34" y="70" width="190" height="40" rx="16" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.14)"/>
-          <rect x="50" y="84" width="120" height="6" rx="3" fill="#A9ADCF"/><rect x="50" y="95" width="80" height="5" rx="2.5" fill="#6E7299"/>
-          <rect x="140" y="124" width="200" height="40" rx="16" fill="#8E7BFF"/>
-          <rect x="156" y="138" width="140" height="6" rx="3" fill="#fff" opacity=".9"/><rect x="156" y="149" width="96" height="5" rx="2.5" fill="#fff" opacity=".6"/>
-          <rect x="34" y="178" width="120" height="34" rx="16" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.14)"/>
-          <g fill="#5EE6FF"><rect x="50" y="190" width="3" height="10" rx="1.5"/><rect x="57" y="186" width="3" height="18" rx="1.5"/><rect x="64" y="191" width="3" height="8" rx="1.5"/><rect x="71" y="184" width="3" height="22" rx="1.5"/><rect x="78" y="189" width="3" height="12" rx="1.5"/><rect x="85" y="186" width="3" height="18" rx="1.5"/><rect x="92" y="191" width="3" height="8" rx="1.5"/><rect x="99" y="188" width="3" height="14" rx="1.5"/></g>
-          <text x="112" y="200" fill="#A9ADCF" font-family="monospace" font-size="10">0:07</text>
-        </svg>
-        <span class="tag-live s-dev"><i></i><span data-k="s_dev">В разработке</span></span>
-      </div>
-      <div class="body">
-        <h3 data-k="p1_t">Коломбина</h3>
-        <p class="what" data-k="p1_w">AI-компаньон в Telegram</p>
-        <p class="desc" data-k="p1_d">Собеседница с характером: помнит разговоры, у неё есть настроение и своя внутренняя жизнь. Слушает голосовые и смотрит кружки, сама отвечает голосом, иногда пишет первой.</p>
-        <div class="tags"><span>Python</span><span>aiogram</span><span>PostgreSQL</span><span>LLM</span><span>ffmpeg</span><span data-k="p1_tests">192 теста</span></div>
-        <div class="links">
-          <a href="https://github.com/alexplaay21-crypto/Columbina-AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg><span data-k="code">Код</span></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card proj wide rv" data-cat="tg">
-      <div class="media">
-        <svg viewBox="0 0 400 250" role="img" aria-label="Схема: бэкенд, бот-магазин и ядро юзербота">
-          <defs><linearGradient id="mn-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C1A2A"/><stop offset="1" stop-color="#0A0C1A"/></linearGradient></defs>
-          <rect width="400" height="250" fill="url(#mn-bg)"/>
-          <g stroke="rgba(94,230,255,.35)" stroke-width="1.5" stroke-dasharray="4 5" fill="none"><path d="M200 78 L95 178"/><path d="M200 78 L305 178"/><path d="M118 192 H282"/></g>
-          <g>
-            <rect x="140" y="40" width="120" height="58" rx="14" fill="#111C30" stroke="#5EE6FF"/>
-            <text x="200" y="65" text-anchor="middle" fill="#EEF0FF" font-family="sans-serif" font-weight="700" font-size="14">Backend</text>
-            <text x="200" y="83" text-anchor="middle" fill="#6E7299" font-family="monospace" font-size="10">FastAPI · PostgreSQL</text>
-          </g>
-          <g>
-            <rect x="34" y="160" width="124" height="58" rx="14" fill="#16142E" stroke="#9D8BFF"/>
-            <text x="96" y="185" text-anchor="middle" fill="#EEF0FF" font-family="sans-serif" font-weight="700" font-size="14">Store Bot</text>
-            <text x="96" y="203" text-anchor="middle" fill="#6E7299" font-family="monospace" font-size="10">aiogram · Stars</text>
-          </g>
-          <g>
-            <rect x="242" y="160" width="124" height="58" rx="14" fill="#2A1A14" stroke="#FFB86B"/>
-            <text x="304" y="185" text-anchor="middle" fill="#EEF0FF" font-family="sans-serif" font-weight="700" font-size="14">Userbot Core</text>
-            <text x="304" y="203" text-anchor="middle" fill="#6E7299" font-family="monospace" font-size="10">Telethon · модули</text>
-          </g>
-          <circle r="4" fill="#5EE6FF"><animateMotion dur="3s" repeatCount="indefinite" path="M200 78 L95 178"/></circle>
-          <circle r="4" fill="#FFB86B"><animateMotion dur="3.6s" repeatCount="indefinite" path="M305 178 L200 78"/></circle>
-        </svg>
-        <span class="tag-live s-dev"><i></i><span data-k="s_dev">В разработке</span></span>
-      </div>
-      <div class="body">
-        <h3>Moon Userbot</h3>
-        <p class="what" data-k="p2_w">Платформа юзерботов из трёх репозиториев</p>
-        <p class="desc" data-k="p2_d">Бэкенд с подписками и лицензиями, бот-магазин модулей с оплатой Telegram Stars и ядро юзербота с менеджером модулей: установка, обновление, откат.</p>
-        <div class="tags"><span>FastAPI</span><span>SQLAlchemy</span><span>Alembic</span><span>aiogram</span><span>Telethon</span></div>
-        <div class="links">
-          <a href="https://github.com/alexplaay21-crypto/moon" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg>Backend</a>
-          <a href="https://github.com/alexplaay21-crypto/tgbot" target="_blank" rel="noopener">Store Bot</a>
-          <a href="https://github.com/alexplaay21-crypto/moon-userbot" target="_blank" rel="noopener">Core</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card proj rv" data-cat="tg">
-      <div class="media">
-        <svg viewBox="0 0 400 250" role="img" aria-label="График биржи">
-          <rect width="400" height="250" fill="#0A0F14"/>
-          <g stroke="rgba(255,255,255,.05)"><path d="M0 60H400M0 120H400M0 180H400"/></g>
-          <path d="M0 190 C40 180 60 150 90 160 S140 120 170 130 S220 80 250 95 S310 50 340 60 S380 40 400 35" fill="none" stroke="#62F2B5" stroke-width="2.5"/>
-          <path d="M0 190 C40 180 60 150 90 160 S140 120 170 130 S220 80 250 95 S310 50 340 60 S380 40 400 35 V250 H0Z" fill="rgba(98,242,181,.10)"/>
-          <g><rect x="40" y="150" width="10" height="30" rx="2" fill="#62F2B5"/><rect x="70" y="140" width="10" height="26" rx="2" fill="#FF7AA8"/><rect x="100" y="132" width="10" height="34" rx="2" fill="#62F2B5"/><rect x="130" y="118" width="10" height="22" rx="2" fill="#62F2B5"/><rect x="160" y="124" width="10" height="18" rx="2" fill="#FF7AA8"/><rect x="190" y="98" width="10" height="34" rx="2" fill="#62F2B5"/><rect x="220" y="88" width="10" height="20" rx="2" fill="#62F2B5"/><rect x="250" y="84" width="10" height="24" rx="2" fill="#FF7AA8"/><rect x="280" y="64" width="10" height="30" rx="2" fill="#62F2B5"/><rect x="310" y="52" width="10" height="22" rx="2" fill="#62F2B5"/></g>
-          <rect x="24" y="22" width="120" height="30" rx="10" fill="rgba(255,255,255,.06)"/>
-          <text x="38" y="42" fill="#EEF0FF" font-family="monospace" font-size="13" font-weight="700">$BINA</text>
-          <text x="92" y="42" fill="#62F2B5" font-family="monospace" font-size="12">+24%</text>
-        </svg>
-        <span class="tag-live s-dev"><i></i><span data-k="s_dev">В разработке</span></span>
-      </div>
-      <div class="body">
-        <h3>Bina Play</h3>
-        <p class="what">Telegram Mini App</p>
-        <p class="desc" data-k="p3_d">Виртуальная биржа пользовательских токенов: графики, стакан, IPO, прогнозы и кошелёк. Все валюты игровые.</p>
-        <div class="tags"><span>JavaScript</span><span>Mini App</span><span>tgcloud</span></div>
-        <div class="links">
-          <a href="https://github.com/alexplaay21-crypto/binateam" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg><span data-k="code">Код</span></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card proj rv" data-cat="android">
+    <article class="card proj wide rv" data-cat="android">
       <div class="media">
         <svg viewBox="0 0 400 250" role="img" aria-label="Клавиатура с замком">
           <defs><linearGradient id="sb-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16132E"/><stop offset="1" stop-color="#0A0C1A"/></linearGradient></defs>
@@ -502,7 +399,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </div>
     </article>
 
-    <article class="card proj rv" data-cat="tg">
+    <article class="card proj wide rv" data-cat="tg">
       <div class="media">
         <svg viewBox="0 0 400 250" role="img" aria-label="Аукцион контейнеров">
           <rect width="400" height="250" fill="#140E0C"/>
@@ -532,85 +429,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </div>
     </article>
 
-    <article class="card proj wide rv" data-cat="android">
-      <div class="media">
-        <svg viewBox="0 0 400 250" role="img" aria-label="Подсолнух и щит">
-          <defs><radialGradient id="sf-bg" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#2A2410"/><stop offset="1" stop-color="#0A0C1A"/></radialGradient></defs>
-          <rect width="400" height="250" fill="url(#sf-bg)"/>
-          <g transform="translate(200 125)">
-            <g fill="#FFC94D" opacity=".9">
-              <ellipse rx="12" ry="40" transform="rotate(0)  translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(30) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(60) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(90) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(120) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(150) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(180) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(210) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(240) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(270) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(300) translate(0 -46)"/><ellipse rx="12" ry="40" transform="rotate(330) translate(0 -46)"/>
-            </g>
-            <circle r="40" fill="#3A2410"/>
-            <path d="M0 -22l18 7v12c0 11-8 19-18 22-10-3-18-11-18-22v-12z" fill="none" stroke="#FFC94D" stroke-width="3"/>
-            <path d="M-7 1l5 5 10-10" fill="none" stroke="#62F2B5" stroke-width="3" stroke-linecap="round"/>
-          </g>
-          <text x="24" y="226" fill="#6E7299" font-family="monospace" font-size="11">VLESS · VMess · Trojan · Shadowsocks</text>
-        </svg>
-        <span class="tag-live s-dev"><i></i><span data-k="s_dev">В разработке</span></span>
-      </div>
-      <div class="body">
-        <h3>Sunflower</h3>
-        <p class="what" data-k="p6_w">Android-клиент VPN и прокси</p>
-        <p class="desc" data-k="p6_d">Подписки и конфигурации VLESS, VMess, Trojan и Shadowsocks поверх Xray-core. Есть виджет на рабочий стол и автозапуск с последним сервером.</p>
-        <div class="tags"><span>Kotlin</span><span>Xray-core</span><span>Glance</span><span>Gradle</span></div>
-        <div class="links">
-          <a href="https://github.com/alexplaay21-crypto/Sunflower" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg><span data-k="code">Код</span></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card proj wide rv" data-cat="tg">
-      <div class="media">
-        <svg viewBox="0 0 400 250" role="img" aria-label="Пост с кнопками">
-          <rect width="400" height="250" fill="#0B1220"/>
-          <g transform="translate(90 26)">
-            <rect width="220" height="198" rx="16" fill="#152036" stroke="rgba(255,255,255,.08)"/>
-            <rect x="12" y="12" width="196" height="84" rx="10" fill="#2B3B66"/>
-            <circle cx="60" cy="54" r="18" fill="#5EE6FF" opacity=".6"/><path d="M12 96 L80 50 L130 80 L160 62 L208 96Z" fill="#9D8BFF" opacity=".7"/>
-            <rect x="14" y="108" width="150" height="7" rx="3.5" fill="#EEF0FF"/><rect x="14" y="122" width="180" height="6" rx="3" fill="#6E7299"/><rect x="14" y="134" width="120" height="6" rx="3" fill="#6E7299"/>
-            <rect x="12" y="152" width="196" height="16" rx="6" fill="rgba(94,230,255,.14)"/><text x="110" y="164" text-anchor="middle" fill="#5EE6FF" font-family="sans-serif" font-size="9" font-weight="700">🔵 Подробнее</text>
-            <rect x="12" y="174" width="196" height="16" rx="6" fill="rgba(98,242,181,.14)"/><text x="110" y="186" text-anchor="middle" fill="#62F2B5" font-family="sans-serif" font-size="9" font-weight="700">🟢 Купить</text>
-          </g>
-        </svg>
-        <span class="tag-live s-done"><i></i><span data-k="s_done">Готов</span></span>
-      </div>
-      <div class="body">
-        <h3>PostModeBot</h3>
-        <p class="what" data-k="p7_w">Конструктор постов для каналов</p>
-        <p class="desc" data-k="p7_d">Пошагово собирает пост: текст с HTML-разметкой, фото или GIF, кнопки-ссылки, предпросмотр и публикация в канал или группу. Готовые посты можно сохранить и отредактировать.</p>
-        <div class="tags"><span>Python</span><span>Telegram Bot API</span><span data-k="p7_i18n">мультиязычность</span></div>
-        <div class="links">
-          <a href="https://github.com/alexplaay21-crypto/Postmodebot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg><span data-k="code">Код</span></a>
-        </div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- ================= NOW ================= -->
-<section id="now">
-  <div class="sec-head rv">
-    <div><p class="kicker" data-k="nav_now">Сейчас</p><h2 data-k="now_h">Над чем работаю прямо сейчас</h2></div>
-    <p data-k="now_p">Два проекта, в которые уходит больше всего времени.</p>
-  </div>
-  <div class="now">
-    <div class="card rv">
-      <div class="planet p-orbit" aria-hidden="true"></div>
-      <span class="badge" style="color:var(--sun)" data-k="now1_b">🚀 Игра</span>
-      <h3>Beyond Orbit</h3>
-      <!-- ТЕКСТ: пара предложений о самой игре — жанр, в чём фишка. -->
-      <p data-k="now1_p">Моя космическая игра для Android. Скоро здесь появятся скриншоты и первое геймплейное видео.</p>
-      <div class="progress" style="--v:35%"><div class="lbl"><span data-k="prog">прогресс</span><span data-k="now1_s">ранняя стадия</span></div><div class="track"><div class="fill" style="background:linear-gradient(90deg,var(--sun),var(--rose))"></div></div></div>
-    </div>
-    <div class="card rv">
-      <div class="planet p-moon" aria-hidden="true"></div>
-      <span class="badge" style="color:var(--violet)">🌙 AI</span>
-      <h3 data-k="p1_t">Коломбина</h3>
-      <p data-k="now2_p">Делаю её живее: естественная речь без шаблонов, память, которая не путается, своё настроение и инициатива. Работает с голосом, кружками и стикерами.</p>
-      <div class="progress" style="--v:75%"><div class="lbl"><span data-k="prog">прогресс</span><span data-k="now2_s">активная доработка</span></div><div class="track"><div class="fill" style="background:linear-gradient(90deg,var(--violet),var(--cyan))"></div></div></div>
-    </div>
   </div>
 </section>
 
@@ -622,15 +440,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="stack rv">
     <span><i style="background:#FFD43B"></i>Python</span>
     <span><i style="background:#5EE6FF"></i>aiogram</span>
-    <span><i style="background:#9D8BFF"></i>Telethon</span>
-    <span><i style="background:#62F2B5"></i>FastAPI</span>
     <span><i style="background:#7EB4FF"></i>PostgreSQL</span>
     <span><i style="background:#FF7AA8"></i>Redis</span>
     <span><i style="background:#A9ADCF"></i>SQLAlchemy · Alembic</span>
     <span><i style="background:#5EA8FF"></i>Docker</span>
     <span><i style="background:#C9A0FF"></i>Kotlin · Android</span>
-    <span><i style="background:#FFB86B"></i>JavaScript</span>
-    <span><i style="background:#62F2B5"></i>Telegram Mini Apps</span>
     <span><i style="background:#EEF0FF"></i>Termux · git</span>
   </div>
 </section>
@@ -639,7 +453,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="contact rv" id="contact">
   <p class="kicker" style="justify-content:center" data-k="nav_contact">Контакты</p>
   <h2 data-k="c_h">Есть идея? Давай обсудим</h2>
-  <p data-k="c_p">Боты, Mini Apps, Android-приложения. Пиши, отвечаю быстро.</p>
+  <p data-k="c_p">Telegram-боты и Android-приложения. Пиши, отвечаю быстро.</p>
   <div class="actions">
     <a class="btn primary" href="https://t.me/alexpley" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 4.5L2.5 11.8l6.2 2.1 2.3 6.6 3.4-4.1 5.3 3.9z"/><path d="M8.7 13.9l12.8-9.4"/></svg><span data-k="write_tg">Написать в Telegram</span></a>
   </div>
@@ -662,7 +476,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 </div>
 
-<script type="application/json" id="en">{"nav_how": "How I work", "nav_projects": "Projects", "nav_now": "Now", "nav_contact": "Contact", "eyebrow": "Open to interesting projects", "hello": "Hi, I'm", "h1": "I write code<br><span class=\"grad\">on my phone.<\/span>", "lead": "Telegram bots with databases, Mini Apps, Android apps and games. <b>All built solo, in Termux on Android, without a computer.<\/b>", "see_projects": "See projects", "write_tg": "Message on Telegram", "chip1": "Columbina tests", "chip2": "Columbina online", "chip3": "in development", "st1": "phone. All of it: code, database, tests, deploy", "st2": "projects, from Telegram bots to Android apps", "st3": "repositories in one userbot platform", "st4": "automated tests in Columbina", "how_h": "Full-scale development in&nbsp;my pocket", "how_p": "Many people couldn’t pull this off on a proper computer. My whole workstation fits in my hand.", "how1_h": "Termux instead of a laptop", "how1_p1": "I run Python, PostgreSQL, git and tests right on Android. A bot starts on the phone, gets tested, then moves to a server.", "how1_p2": "Not weekend scripts: <b>databases, migrations, Telegram Stars payments, tests, Docker for the server.<\/b>", "how2_h": "Systems, not scripts", "how2_p": "The backend, the store bot and the userbot core talk to each other over an API. Each part lives in its own repository.", "how3_h": "From idea to release", "how3_p": "I design, build, test and ship it all myself. sBoard is already out, the other projects are in progress.", "proj_h": "What I’ve built", "f_all": "All", "s_dev": "In development", "s_live": "Released", "s_done": "Done", "code": "Code", "p1_t": "Columbina", "p1_w": "AI companion in Telegram", "p1_d": "A companion with character: she remembers conversations, has moods and an inner life of her own. She listens to voice messages, watches video notes, replies with her own voice and sometimes writes first.", "p1_tests": "192 tests", "p2_w": "A userbot platform across three repositories", "p2_d": "A backend with subscriptions and licences, a module store bot with Telegram Stars payments, and a userbot core with a module manager: install, update, roll back.", "p3_d": "A virtual exchange for user-made tokens: charts, order book, IPOs, predictions and a wallet. All currencies are play money.", "p4_w": "Android app", "p4_d": "A keyboard and the sPass password manager in one app.", "p4_enc": "encryption", "p4_site": "App website", "p5_w": "Telegram game", "p5_d": "An auction of containers with cars inside: garage, VIP, Battle Pass, shop, referrals and an admin panel.", "p6_w": "VPN and proxy client for Android", "p6_d": "Subscriptions and configs for VLESS, VMess, Trojan and Shadowsocks on top of Xray-core. Comes with a home-screen widget and auto-start with the last server.", "p7_w": "Post builder for channels", "p7_d": "Builds a post step by step: text with HTML formatting, a photo or GIF, link buttons, preview and publishing to a channel or group. Finished posts can be saved and edited later.", "p7_i18n": "multilingual", "now_h": "What I’m working on right now", "now_p": "The two projects that take most of my time.", "now1_b": "🚀 Game", "now1_p": "My space game for Android. Screenshots and the first gameplay video are coming soon.", "prog": "progress", "now1_s": "early stage", "now2_p": "Making her more alive: natural speech without templates, memory that doesn’t get mixed up, her own moods and initiative. Works with voice, video notes and stickers.", "now2_s": "active development", "stack_k": "Tools", "stack_h": "What I use", "c_h": "Got an idea? Let’s talk", "c_p": "Bots, Mini Apps, Android apps. Message me, I reply fast.", "vk": "VK", "mail": "Email", "foot": "Made on a phone 📱"}</script>
+<script type="application/json" id="en">{"nav_how": "How I work", "nav_projects": "Projects", "nav_contact": "Contact", "eyebrow": "Open to interesting projects", "hello": "Hi, I'm", "h1": "I write code<br><span class=\"grad\">on my phone.<\/span>", "lead": "Telegram bots with databases and Android apps. <b>All built solo, in Termux on Android, without a computer.<\/b>", "see_projects": "See projects", "write_tg": "Message on Telegram", "chip1": "released", "chip2": "Telegram game", "chip3": "workstation", "st1": "phone. All of it: code, database, tests, deploy", "st2": "finished projects: a Telegram game and an Android app", "st3": "computers. Everything is built in Termux on Android", "how_h": "Full-scale development in&nbsp;my pocket", "how_p": "Many people couldn’t pull this off on a proper computer. My whole workstation fits in my hand.", "how1_h": "Termux instead of a laptop", "how1_p1": "I run Python, PostgreSQL, git and tests right on Android. A bot starts on the phone, gets tested, then moves to a server.", "how1_p2": "Not weekend scripts: <b>databases, migrations, Redis, admin panels, Docker for the server.<\/b>", "how2_h": "Systems, not scripts", "how2_p": "In Car Auction the bot, PostgreSQL, Redis, migrations and the admin panel work together as one system.", "how3_h": "From idea to release", "how3_p": "I design, build, test and ship it all myself. sBoard is already out and ready to install.", "proj_h": "What I’ve built", "s_live": "Released", "s_done": "Done", "code": "Code", "p4_w": "Android app", "p4_d": "A keyboard and the sPass password manager in one app.", "p4_enc": "encryption", "p4_site": "App website", "p5_w": "Telegram game", "p5_d": "An auction of containers with cars inside: garage, VIP, Battle Pass, shop, referrals and an admin panel.", "stack_k": "Tools", "stack_h": "What I use", "c_h": "Got an idea? Let’s talk", "c_p": "Telegram bots and Android apps. Message me, I reply fast.", "vk": "VK", "mail": "Email", "foot": "Made on a phone 📱"}</script>
 <script>
 (function () {
   document.body.classList.remove("no-js");
@@ -673,8 +487,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   var nodes = document.querySelectorAll("[data-k]");
   nodes.forEach(function (el) { if (!(el.dataset.k in RU)) RU[el.dataset.k] = el.innerHTML; });
   var META = {
-    ru: ["Alex Moon — разработчик", "Telegram-боты, Mini Apps, Android-приложения и игры. Всё сделано в одиночку, на телефоне, в Termux."],
-    en: ["Alex Moon — developer", "Telegram bots, Mini Apps, Android apps and games. All built solo, on a phone, in Termux."]
+    ru: ["Alex Moon — разработчик", "Telegram-боты и Android-приложения. Всё сделано в одиночку, на телефоне, в Termux."],
+    en: ["Alex Moon — developer", "Telegram bots and Android apps. All built solo, on a phone, in Termux."]
   };
   function setLang(l) {
     var dict = l === "en" ? EN : RU;
@@ -760,10 +574,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     ["", "", "<span class='dim'>All packages installed.</span>"],
     ["$ ", "pg_ctl start", ""],
     ["", "", "<span class='ok'>server started</span>"],
-    ["$ ", "python -m pytest -q", ""],
-    ["", "", "<span class='ok'>192 passed</span> <span class='dim'>in 41.2s</span>"],
-    ["$ ", "python -m columbina.main", ""],
-    ["", "", "<span class='hl'>🌙 Columbina online</span>"],
+    ["$ ", "alembic upgrade head", ""],
+    ["", "", "<span class='ok'>migrations applied</span>"],
+    ["$ ", "python -m app", ""],
+    ["", "", "<span class='hl'>🚗 Car Auction online</span>"],
     ["$ ", "git push", ""],
     ["", "", "<span class='ok'>✓ main → origin</span>"]
   ];
